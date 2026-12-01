@@ -116,20 +116,20 @@
 
     // 四层递进研究内容
     draw-stage(7.50, [研究内容一], [Real2Sim 辨识], (
-      ([统一多体接触建模], [MJCF/URDF，$J_g (q)$]),
-      ([传动摩擦与软垫辨识], [$tau_f (dot(q))$，$b_t, b_theta$]),
+      ([统一建模与手眼标定], [$A X = X B$，$J_g (q_g)$]),
+      ([传动摩擦与软垫辨识], [$tau_f (dot(q)_g)$，$b_t, b_theta$]),
       ([带载机械臂参数标定], [$Y(q, dot(q), dot.double(q)) theta = tau$]),
     ))
 
     inter-arrow(
       7.50,
       6.65,
-      [多体接触模型、摩擦死区 $tau_f (dot(q))$ 与软垫阻尼 $b_t, b_theta$],
+      [手眼外参 $T_"ee"^"cam"$、摩擦死区 $tau_f (dot(q)_g)$ 与软垫阻尼 $b_t, b_theta$],
     )
 
     draw-stage(5.00, [研究内容二], [采样与防滑力控], (
-      ([6-DoF 采样与重排序], [$R_"tail" < D_"throat"$，$phi_"ecc"$]),
-      ([摩擦前馈复合力控], [$tau_"ff" (dot(q)_"ref")$，$dot(F)_"ref" gt.eq -r_"dec"$]),
+      ([运动优化与抓取重排], [SQP/HQP，$R_"tail" < D_"throat"$]),
+      ([多架构复合柔顺力控], [导纳/PID/LADRC，$tau_"ff"$]),
       ([质心辨识与防滑调控], [$hat(L)_"cm"$，$delta d = hat(L)_"cm" - L^*$]),
     ))
 
@@ -141,7 +141,7 @@
 
     draw-stage(2.50, [研究内容三], [视触融合重定位], (
       ([多速率异步 KF/EKF], [$b_tau (0)$，$tau_n (t) plus.o alpha_k$]),
-      ([可行域判定与调速], [$L_min lt.eq hat(L)_"cm" |cos alpha_0| lt.eq L_max$]),
+      ([极限曲面可行域调速], [极限曲面 $Phi lt.eq 0$，$[L_min, L_max]$]),
       ([前瞻预测制动锁紧], [$|alpha_"target" - hat(alpha)| lt.eq |hat(omega)| t_"brake"$]),
     ))
 
@@ -152,7 +152,7 @@
     )
 
     draw-stage(0.00, [研究内容四], [分层顺应插装], (
-      ([双速率分层阻抗控制], [臂端阻抗 $plus.o$ 指尖力控]),
+      ([双速率分层阻抗控制], [HQP/臂端阻抗 $plus.o$ 指尖力控]),
       ([防顶歪触觉保位顺应], [$(F_t, tau_n)$ 增力保位导引]),
       ([虚实闭环消融验证], [抓—运—调—装统计评测]),
     ))
