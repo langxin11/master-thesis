@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+  <defs>
+    <style>
+      .title { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: bold; fill: #ffffff; }
+      .sec-title { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: bold; fill: #1B365D; }
+      .box-title { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: bold; fill: #1F2937; }
+      .box-text { font-family: "SimSun", "Microsoft YaHei", serif; font-size: 11.5px; fill: #374151; }
+      .edge-label { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #1B365D; font-weight: bold; }
+      .goal-text { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: bold; fill: #ffffff; }
+      .sub-en { font-family: "Times New Roman", serif; font-size: 11.5px; fill: #374151; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2B5B84"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F6E6C"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Clean white background -->
+  <rect x="0" y="0" width="960" height="660" fill="#FFFFFF"/>
+
+  <!-- Top Banner: Core Problem & Hardware Carrier -->
+  <rect x="20" y="14" width="920" height="48" rx="6" fill="#1B365D"/>
+  <text x="480" y="34" text-anchor="middle" class="title">面向接触丰富操作的机械臂触觉柔顺抓取与受控重定位总体技术路线</text>
+  <text x="480" y="53" text-anchor="middle" style="font-family: 'SimSun', 'Times New Roman', serif; font-size: 11.5px; fill: #DCE6F2;">实验载体：7 自由度力控协作机械臂 + 自研模块化力控触觉平行夹爪 + 机载手眼深度相机</text>
+
+  <!-- Layer 1: Research Content 1 -->
+  <rect x="20" y="78" width="920" height="106" rx="6" fill="#F0F4F8" stroke="#2B5B84" stroke-width="1.5"/>
+  <rect x="20" y="78" width="255" height="26" rx="4" fill="#2B5B84"/>
+  <text x="147" y="96" text-anchor="middle" style="font-family: 'SimHei', sans-serif; font-size: 12.5px; font-weight: bold; fill: #FFFFFF;">研究内容一：动力学级 Real2Sim 辨识</text>
+  <text x="288" y="96" class="sec-title">核心目标：消除接触与传动动力学实到虚失配及负载静差（仿得真、算得准）</text>
+
+  <rect x="36" y="112" width="282" height="60" rx="4" fill="#FFFFFF" stroke="#93B2CE" stroke-width="1"/>
+  <text x="177" y="131" text-anchor="middle" class="box-title">统一运动学与多体动力学建模</text>
+  <text x="177" y="148" text-anchor="middle" class="box-text">单一 CAD 装配源生成 MJCF/URDF/SRDF</text>
+  <text x="177" y="164" text-anchor="middle" class="box-text">标准化多维触觉物理表征与高频同步采集</text>
+
+  <rect x="339" y="112" width="282" height="60" rx="4" fill="#FFFFFF" stroke="#93B2CE" stroke-width="1"/>
+  <text x="480" y="131" text-anchor="middle" class="box-title">机构摩擦与软接触动力学辨识</text>
+  <text x="480" y="148" text-anchor="middle" class="box-text">曲柄滑块非对称库仑/Stribeck 静摩擦死区</text>
+  <text x="480" y="164" text-anchor="middle" class="box-text">软指垫法向迟滞刚度与平面平移/扭转阻尼</text>
+
+  <rect x="642" y="112" width="282" height="60" rx="4" fill="#FFFFFF" stroke="#93B2CE" stroke-width="1"/>
+  <text x="783" y="131" text-anchor="middle" class="box-title">带载机械臂动力学参数辨识补偿</text>
+  <text x="783" y="148" text-anchor="middle" class="box-text">夹爪总成质量/质心/惯量最小二乘标定</text>
+  <text x="783" y="164" text-anchor="middle" class="box-text">机械臂关节摩擦与连杆动力学残差补偿</text>
+
+  <!-- Arrow C1 -> C2 and right-side bypass C1 -> C4 -->
+  <line x1="340" y1="184" x2="340" y2="216" stroke="#2B5B84" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="350" y="204" class="edge-label">夹爪模型、摩擦/软接触参数与手眼外参</text>
+
+  <!-- Right-hand vertical channel: C1 -> C4 -->
+  <path d="M 888 184 L 888 492 L 870 492" fill="none" stroke="#1F6E6C" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-teal)"/>
+  <rect x="838" y="290" width="98" height="44" rx="3" fill="#E6F4F1" stroke="#1F6E6C" stroke-width="0.8"/>
+  <text x="887" y="308" text-anchor="middle" style="font-family: 'SimHei', sans-serif; font-size: 10.5px; fill: #1F6E6C; font-weight: bold;">末端负载惯量</text>
+  <text x="887" y="324" text-anchor="middle" style="font-family: 'SimHei', sans-serif; font-size: 10.5px; fill: #1F6E6C; font-weight: bold;">与臂端动力学补偿</text>
+
+  <!-- Layer 2: Research Content 2 -->
+  <rect x="20" y="218" width="810" height="106" rx="6" fill="#F2F7F5" stroke="#1F6E6C" stroke-width="1.5"/>
+  <rect x="20" y="218" width="248" height="26" rx="4" fill="#1F6E6C"/>
+  <text x="144" y="236" text-anchor="middle" style="font-family: 'SimHei', sans-serif; font-size: 12.5px; font-weight: bold; fill: #FFFFFF;">研究内容二：视觉采样与高精度防滑力控</text>
+  <text x="280" y="236" style="font-family: 'SimHei', sans-serif; font-size: 13.5px; font-weight: bold; fill: #1F6E6C;">核心目标：面向重定位筛选抓取并提升低成本夹爪力控精度（采得妥、抓得稳）</text>
+
+  <rect x="34" y="252" width="250" height="60" rx="4" fill="#FFFFFF" stroke="#85C1BA" stroke-width="1"/>
+  <text x="159" y="271" text-anchor="middle" class="box-title">6-DoF 抓取生成与任务重排序</text>
+  <text x="159" y="288" text-anchor="middle" class="box-text">预训练点云抓取网络采样候选</text>
+  <text x="159" y="304" text-anchor="middle" class="box-text">结合夹爪行程/IK/枢转偏心距过滤</text>
+
+  <rect x="300" y="252" width="250" height="60" rx="4" fill="#FFFFFF" stroke="#85C1BA" stroke-width="1"/>
+  <text x="425" y="271" text-anchor="middle" class="box-title">非对称摩擦前馈与卸载速率约束</text>
+  <text x="425" y="288" text-anchor="middle" class="box-text">平滑摩擦前馈消除低速黏滑振荡</text>
+  <text x="425" y="304" text-anchor="middle" class="box-text">非对称降力限速抑制黏弹性迟滞</text>
+
+  <rect x="566" y="252" width="250" height="60" rx="4" fill="#FFFFFF" stroke="#85C1BA" stroke-width="1"/>
+  <text x="691" y="271" text-anchor="middle" class="box-title">多维触觉动态抗扰防滑调度</text>
+  <text x="691" y="288" text-anchor="middle" class="box-text">切向包络与局部微滑余量在线评估</text>
+  <text x="691" y="304" text-anchor="middle" class="box-text">未知物体轻柔初触与脉冲外载防滑</text>
+
+  <!-- Arrow C2 -> C3 -->
+  <line x1="340" y1="324" x2="340" y2="356" stroke="#2B5B84" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="350" y="344" class="edge-label">满足偏心条件的初始稳态抓持 + 无极限环高带宽连续力内环</text>
+
+  <!-- Layer 3: Research Content 3 -->
+  <rect x="20" y="358" width="810" height="106" rx="6" fill="#FDF7F0" stroke="#B45309" stroke-width="1.5"/>
+  <rect x="20" y="358" width="245" height="26" rx="4" fill="#B45309"/>
+  <text x="142" y="376" text-anchor="middle" style="font-family: 'SimHei', sans-serif; font-size: 12.5px; font-weight: bold; fill: #FFFFFF;">研究内容三：多速率视触融合受控重定位</text>
+  <text x="278" y="376" style="font-family: 'SimHei', sans-serif; font-size: 13.5px; font-weight: bold; fill: #92400E;">核心目标：消除盲估漂移与差分滞后，实现跨物体精准锁紧（调得准、刹得住）</text>
+
+  <rect x="34" y="392" width="250" height="60" rx="4" fill="#FFFFFF" stroke="#E2B07E" stroke-width="1"/>
+  <text x="159" y="411" text-anchor="middle" class="box-title">多速率异步卡尔曼滤波 (KF/EKF)</text>
+  <text x="159" y="428" text-anchor="middle" class="box-text">高频指尖摩擦扭矩驱动旋转动力学预测</text>
+  <text x="159" y="444" text-anchor="middle" class="box-text">低频无漂移视觉转角带延迟补偿更新</text>
+
+  <rect x="300" y="392" width="250" height="60" rx="4" fill="#FFFFFF" stroke="#E2B07E" stroke-width="1"/>
+  <text x="425" y="411" text-anchor="middle" class="box-title">可行域判定与受控降力放行</text>
+  <text x="425" y="428" text-anchor="middle" class="box-text">防滑持握向受控重力枢转平滑切换</text>
+  <text x="425" y="444" text-anchor="middle" class="box-text">基于转速闭环动态调制夹持力矩</text>
+
+  <rect x="566" y="392" width="250" height="60" rx="4" fill="#FFFFFF" stroke="#E2B07E" stroke-width="1"/>
+  <text x="691" y="411" text-anchor="middle" class="box-title">前瞻预测制动与稳态重新锁紧</text>
+  <text x="691" y="428" text-anchor="middle" class="box-text">补偿执行与摩擦建立滞后提前制动</text>
+  <text x="691" y="444" text-anchor="middle" class="box-text">多物体/多目标角高精度停稳锁紧</text>
+
+  <!-- Arrow C3 -> C4 -->
+  <line x1="340" y1="464" x2="340" y2="496" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="350" y="484" class="edge-label">对齐装配轴向的手内目标姿态 + 抗偏心碰撞稳态锁紧接口</text>
+
+  <!-- Layer 4: Research Content 4 -->
+  <rect x="20" y="498" width="920" height="106" rx="6" fill="#EEF2F9" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="20" y="498" width="265" height="26" rx="4" fill="#1B365D"/>
+  <text x="152" y="516" text-anchor="middle" style="font-family: 'SimHei', sans-serif; font-size: 12.5px; font-weight: bold; fill: #FFFFFF;">研究内容四：分层柔顺阻抗控制与综合验证</text>
+  <text x="298" y="516" class="sec-title">核心目标：完成“采样抓取—抗扰搬运—手内调姿—顺应插装”闭环（装得进、全验证）</text>
+
+  <rect x="36" y="532" width="282" height="60" rx="4" fill="#FFFFFF" stroke="#8CA3C3" stroke-width="1"/>
+  <text x="177" y="551" text-anchor="middle" class="box-title">双速率分层实时控制栈集成</text>
+  <text x="177" y="568" text-anchor="middle" class="box-text">高层机械臂笛卡尔空间柔顺阻抗</text>
+  <text x="177" y="584" text-anchor="middle" class="box-text">底层夹爪高频多维触觉力控内环</text>
+
+  <rect x="339" y="532" width="282" height="60" rx="4" fill="#FFFFFF" stroke="#8CA3C3" stroke-width="1"/>
+  <text x="480" y="551" text-anchor="middle" class="box-title">接触顺应插装防顶歪协同策略</text>
+  <text x="480" y="568" text-anchor="middle" class="box-text">指尖切向力/偏心扭矩实时保位防滑</text>
+  <text x="480" y="584" text-anchor="middle" class="box-text">引导毫米级配合余量槽孔柔顺落座</text>
+
+  <rect x="642" y="532" width="282" height="60" rx="4" fill="#FFFFFF" stroke="#8CA3C3" stroke-width="1"/>
+  <text x="783" y="551" text-anchor="middle" class="box-title">MuJoCo 仿真与真机统计评测</text>
+  <text x="783" y="568" text-anchor="middle" class="box-text">多组基线消融与跨物体重复实验</text>
+  <text x="783" y="584" text-anchor="middle" class="box-text">量化考核力精度/滑移/角误差/成功率</text>
+
+  <!-- Bottom Metrics Strip -->
+  <rect x="20" y="616" width="920" height="32" rx="4" fill="#1F2937"/>
+  <text x="480" y="636" text-anchor="middle" class="goal-text">核心评价维度：虚实动力学跟踪误差  |  微力稳态精度与脉冲抗扰滑移  |  跨物体枢转终角误差  |  端到端抓—调—装闭环成功率</text>
+</svg>

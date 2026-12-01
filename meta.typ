@@ -1,13 +1,13 @@
-// 三类文档共享元数据：仅保留模板占位，填写一次即可同步封面。
+// 三类文档共享元数据：课题信息填写一次即可同步封面；未填字段保留模板占位。
 // 文档独有内容（摘要、关键词、符号表等）保留在各自入口文件。
-#let title = "论文题目（待定）"
+#let title = "面向接触丰富操作的机械臂触觉柔顺抓取与受控重定位方法研究"
 #let title-en = "Thesis Title (To Be Determined)"
 #let author = "作者姓名"
 #let author-en = "Author Name" // 姓前名后。
-#let student-id = "31XXXXXXXX"
+#let student-id = "3120250097"
 #let supervisor = "导师姓名"
 #let supervisor-en = "Supervisor Name"
-#let school = "培养单位"
+#let school = "空天科学与技术学院"
 #let school-en = "School Name"
 
 // 开题类别、领域与综述封面字段；none 表示留空，填写后综述同步显示。
