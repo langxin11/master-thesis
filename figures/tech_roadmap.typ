@@ -115,8 +115,8 @@
     import cetz.draw: *
 
     // 四层递进研究内容
-    draw-stage(7.50, [研究内容一], [Real2Sim 辨识], (
-      ([统一建模与手眼标定], [$A X = X B$，$J_g (q_g)$]),
+    draw-stage(7.50, [研究内容一], [多体建模与辨识], (
+      ([机电集成与手眼标定], [$A X = X B$，$J_g (q_g)$]),
       ([传动摩擦与软垫辨识], [$tau_f (dot(q)_g)$，$b_t, b_theta$]),
       ([带载机械臂参数标定], [$Y(q, dot(q), dot.double(q)) theta = tau$]),
     ))
@@ -136,11 +136,11 @@
     inter-arrow(
       5.00,
       4.15,
-      [可行偏心握姿 $L^* = L_"pivot"$、静态扭矩初值 $b_tau (0)$],
+      [可行偏心握姿 $L^* = L_"pivot"$、实测重力矩 $hat(tau)_(g,0)$],
     )
 
     draw-stage(2.50, [研究内容三], [视触融合重定位], (
-      ([多速率异步 KF/EKF], [$b_tau (0)$，$tau_n (t) plus.o alpha_k$]),
+      ([多速率异步 EKF], [$hat(tau)_(g,0) cos alpha$，$tau_n (t) plus.o alpha_k$]),
       ([极限曲面可行域调速], [极限曲面 $Phi lt.eq 0$，$[L_min, L_max]$]),
       ([前瞻预测制动锁紧], [$|alpha_"target" - hat(alpha)| lt.eq |hat(omega)| t_"brake"$]),
     ))
@@ -151,10 +151,10 @@
       [对齐装配轴向的目标握姿 $hat(alpha) approx alpha_"target"$ 与稳态锁紧态],
     )
 
-    draw-stage(0.00, [研究内容四], [分层顺应插装], (
-      ([双速率分层阻抗控制], [HQP/臂端阻抗 $plus.o$ 指尖力控]),
-      ([防顶歪触觉保位顺应], [$(F_t, tau_n)$ 增力保位导引]),
-      ([虚实闭环消融验证], [抓—运—调—装统计评测]),
+    draw-stage(0.00, [研究内容四], [触觉协同插装], (
+      ([触觉导引柔顺阻抗], [$x_d + Delta x_"tac"$，$K_p, D_p$]),
+      ([防顶歪保位协同], [$Phi lt.eq -epsilon_"safe"$，瞬时增力]),
+      ([全流程闭环消融验证], [抓—运—调—装统计评测]),
     ))
 
     // 右侧嵌套无交叉跨层通道（C2 -> C4 内环，C1 -> C4 外环）
@@ -174,7 +174,7 @@
       (x-inner, 3.325),
       box(fill: white, inset: (x: 2pt, y: 2pt))[
         #align(center)[
-          #text(size: 7pt, fill: arrow-main)[高频防滑\ 力控内环]
+          #text(size: 7pt, fill: arrow-main)[指尖力/矩\ 保位与导引]
         ]
       ],
     )
