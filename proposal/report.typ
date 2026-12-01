@@ -94,7 +94,8 @@
     即刻解除缓降约束并阶跃施加锁紧目标力实现精准制动与稳态重锁紧。
 
     （4）#faux-bold[触觉导引的机械臂柔顺阻抗控制与协同顺应插装]：以 SQP/HQP 生成的平滑无碰撞参考轨迹 $x_d$ 与零空间构型为引导，在机械臂千赫兹级实时关节力矩接口上构建融合动力学辨识补偿与指尖触觉顺应修正的笛卡尔空间阻抗控制律：
-    $ tau_"arm" = J(q)^top (K_p (x_d + Delta x_"tac" - x) - D_p dot(x)) + N(q) tau_"null" + hat(g)(q) + hat(C)(q, dot(q)) dot(q) + hat(tau)_"fric" (dot(q)) $
+    $ tau_"arm" &= J(q)^top (K_p (x_d + Delta x_"tac" - x) - D_p dot(x)) + N(q) tau_"null" \
+                &quad + hat(g)(q) + hat(C)(q, dot(q)) dot(q) + hat(tau)_"fric" (dot(q)) $
     在毫米级配合余量槽孔插装阶段，沿插入轴向与侧向配置各向异性柔顺刚度 $K_p$；当工件触碰孔沿引发指尖切向力与绕心偏心扭矩 $(F_t, tau_n)$ 突变时，一方面由触觉导纳律在线更新虚拟平衡点顺应偏移量 $Delta x_"tac"$ 引导末端向槽心让位落座，另一方面在接触载荷逼近极限曲面边界时同步瞬时抬升夹爪目标夹持力 $F_"ref"$，抑制指间碰撞顶歪滑移。
 
     #block(above: 20pt, below: 14pt, breakable: false)[
